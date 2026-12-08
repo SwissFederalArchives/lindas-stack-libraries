@@ -52,7 +52,7 @@ Monorepo for all LINDAS RDF libraries - forked from Zazuko packages and consolid
 
 ```bash
 # Install dependencies
-npm install
+npm ci --legacy-peer-deps
 
 # Build all packages
 npm run build
@@ -63,6 +63,11 @@ npm run test
 # Run linting
 npm run lint
 ```
+
+Install and update dependencies from the repository root. The root
+`package-lock.json` is the authoritative lockfile for all npm workspaces;
+package-level lockfiles are obsolete and ignored. Run package-specific commands
+with `npm run <script> --workspace @lindas/<package>`.
 
 ### Creating a Release
 
