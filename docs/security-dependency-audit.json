@@ -1,0 +1,1035 @@
+{
+  "checkedOn": "2026-12-08",
+  "baseCommit": "310e4b524403f443b2b109a1c60edd103648e5fa",
+  "method": "npm audit --json against committed and upgraded root workspace lockfiles; advisory-package counts include affected ancestors",
+  "before": {
+    "info": 0,
+    "low": 3,
+    "moderate": 61,
+    "high": 45,
+    "critical": 5,
+    "total": 114
+  },
+  "after": {
+    "info": 0,
+    "low": 1,
+    "moderate": 56,
+    "high": 6,
+    "critical": 0,
+    "total": 63
+  },
+  "remaining": [
+    {
+      "name": "@jest/core",
+      "severity": "moderate",
+      "range": "*",
+      "nodes": [
+        "node_modules/@jest/core"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "@jest/expect",
+      "severity": "moderate",
+      "range": "*",
+      "nodes": [
+        "node_modules/@jest/expect"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "@jest/globals",
+      "severity": "moderate",
+      "range": ">=28.0.0-alpha.0",
+      "nodes": [
+        "node_modules/@jest/globals"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "@jest/reporters",
+      "severity": "moderate",
+      "range": "*",
+      "nodes": [
+        "node_modules/@jest/reporters"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "@jest/transform",
+      "severity": "moderate",
+      "range": ">=25.1.0",
+      "nodes": [
+        "node_modules/@jest/transform"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "@lindas/rdf-parser-csvw",
+      "severity": "moderate",
+      "range": "*",
+      "nodes": [
+        "node_modules/@zazuko/rdf-parser-csvw-xlsx/node_modules/@lindas/rdf-parser-csvw"
+      ],
+      "fixAvailable": true,
+      "advisories": []
+    },
+    {
+      "name": "@lindas/rdf-parser-csvw-xlsx",
+      "severity": "high",
+      "range": "*",
+      "nodes": [
+        "node_modules/@zazuko/rdf-parser-csvw-xlsx"
+      ],
+      "fixAvailable": true,
+      "advisories": []
+    },
+    {
+      "name": "@typescript-eslint/eslint-plugin",
+      "severity": "moderate",
+      "range": "4.33.1-alpha.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/eslint-plugin",
+        "node_modules/@vue/eslint-config-typescript/node_modules/@typescript-eslint/eslint-plugin",
+        "packages/rdf-parser-csvw-xlsx/node_modules/@typescript-eslint/eslint-plugin",
+        "packages/rdf-parser-csvw/node_modules/@typescript-eslint/eslint-plugin",
+        "packages/spex/node_modules/@typescript-eslint/eslint-plugin"
+      ],
+      "fixAvailable": {
+        "name": "@typescript-eslint/eslint-plugin",
+        "version": "8.75.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "@typescript-eslint/parser",
+      "severity": "moderate",
+      "range": "4.33.1-alpha.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/parser",
+        "node_modules/@vue/eslint-config-typescript/node_modules/@typescript-eslint/parser",
+        "packages/rdf-parser-csvw-xlsx/node_modules/@typescript-eslint/parser",
+        "packages/rdf-parser-csvw/node_modules/@typescript-eslint/parser",
+        "packages/spex/node_modules/@typescript-eslint/parser"
+      ],
+      "fixAvailable": {
+        "name": "@typescript-eslint/parser",
+        "version": "8.75.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "@typescript-eslint/type-utils",
+      "severity": "moderate",
+      "range": "5.9.2-alpha.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/type-utils",
+        "node_modules/@vue/eslint-config-typescript/node_modules/@typescript-eslint/type-utils",
+        "packages/rdf-parser-csvw-xlsx/node_modules/@typescript-eslint/type-utils",
+        "packages/rdf-parser-csvw/node_modules/@typescript-eslint/type-utils",
+        "packages/spex/node_modules/@typescript-eslint/type-utils"
+      ],
+      "fixAvailable": {
+        "name": "@typescript-eslint/eslint-plugin",
+        "version": "8.75.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "@typescript-eslint/typescript-estree",
+      "severity": "moderate",
+      "range": "6.16.0 - 8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/typescript-estree",
+        "packages/rdf-parser-csvw-xlsx/node_modules/@typescript-eslint/typescript-estree",
+        "packages/rdf-parser-csvw/node_modules/@typescript-eslint/typescript-estree"
+      ],
+      "fixAvailable": {
+        "name": "@typescript-eslint/parser",
+        "version": "8.75.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "@typescript-eslint/utils",
+      "severity": "moderate",
+      "range": "<=8.72.2",
+      "nodes": [
+        "node_modules/@typescript-eslint/utils",
+        "node_modules/@vue/eslint-config-typescript/node_modules/@typescript-eslint/utils",
+        "packages/rdf-parser-csvw-xlsx/node_modules/@typescript-eslint/utils",
+        "packages/rdf-parser-csvw/node_modules/@typescript-eslint/utils",
+        "packages/spex/node_modules/@typescript-eslint/utils"
+      ],
+      "fixAvailable": {
+        "name": "@typescript-eslint/eslint-plugin",
+        "version": "8.75.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "@vue/eslint-config-standard",
+      "severity": "moderate",
+      "range": "6.0.0 - 8.0.1",
+      "nodes": [
+        "node_modules/@vue/eslint-config-standard"
+      ],
+      "fixAvailable": {
+        "name": "@vue/eslint-config-standard",
+        "version": "9.0.1",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "@vue/eslint-config-typescript",
+      "severity": "moderate",
+      "range": "8.0.0 - 13.0.0",
+      "nodes": [
+        "node_modules/@vue/eslint-config-typescript"
+      ],
+      "fixAvailable": {
+        "name": "@vue/eslint-config-typescript",
+        "version": "14.9.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "@zazuko/rdf-parser-csvw",
+      "severity": "moderate",
+      "range": "<=0.17.0",
+      "nodes": [
+        "node_modules/barnard59-formats/node_modules/@zazuko/rdf-parser-csvw"
+      ],
+      "fixAvailable": true,
+      "advisories": []
+    },
+    {
+      "name": "approvals",
+      "severity": "moderate",
+      "range": ">=3.0.4",
+      "nodes": [
+        "node_modules/approvals"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "archiver",
+      "severity": "moderate",
+      "range": "0.20.0 - 7.0.1",
+      "nodes": [
+        "node_modules/archiver"
+      ],
+      "fixAvailable": {
+        "name": "exceljs",
+        "version": "1.7.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "archiver-utils",
+      "severity": "moderate",
+      "range": ">=0.2.0",
+      "nodes": [
+        "node_modules/archiver-utils",
+        "node_modules/zip-stream/node_modules/archiver-utils"
+      ],
+      "fixAvailable": {
+        "name": "exceljs",
+        "version": "1.7.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "babel-jest",
+      "severity": "moderate",
+      "range": ">=25.1.0",
+      "nodes": [
+        "node_modules/babel-jest"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "babel-plugin-istanbul",
+      "severity": "moderate",
+      "range": ">=5.1.2",
+      "nodes": [
+        "node_modules/babel-plugin-istanbul"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "barnard59-base",
+      "severity": "moderate",
+      "range": "2.4.1 - 2.5.2",
+      "nodes": [
+        "node_modules/barnard59-base"
+      ],
+      "fixAvailable": {
+        "name": "barnard59-shacl",
+        "version": "2.0.2",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "barnard59-shacl",
+      "severity": "moderate",
+      "range": "1.4.3 - 1.4.11",
+      "nodes": [
+        "node_modules/barnard59-shacl"
+      ],
+      "fixAvailable": {
+        "name": "barnard59-shacl",
+        "version": "2.0.2",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "c8",
+      "severity": "moderate",
+      "range": ">=2.0.0",
+      "nodes": [
+        "node_modules/c8",
+        "packages/clownface/node_modules/c8",
+        "packages/rdf-entity-webcomponent/node_modules/c8",
+        "packages/rdf-parser-csvw-xlsx/node_modules/c8",
+        "packages/rdf-parser-csvw/node_modules/c8"
+      ],
+      "fixAvailable": {
+        "name": "c8",
+        "version": "1.0.1",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "codecov",
+      "severity": "moderate",
+      "range": "3.4.0 - 3.8.3",
+      "nodes": [
+        "node_modules/codecov"
+      ],
+      "fixAvailable": {
+        "name": "codecov",
+        "version": "3.3.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "copy-webpack-plugin",
+      "severity": "moderate",
+      "range": "6.1.1 - 13.0.1",
+      "nodes": [
+        "node_modules/copy-webpack-plugin"
+      ],
+      "fixAvailable": {
+        "name": "copy-webpack-plugin",
+        "version": "14.0.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "create-jest",
+      "severity": "moderate",
+      "range": ">=29.7.0",
+      "nodes": [
+        "node_modules/create-jest"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "css-minimizer-webpack-plugin",
+      "severity": "moderate",
+      "range": "1.1.4 - 7.0.4",
+      "nodes": [
+        "node_modules/css-minimizer-webpack-plugin"
+      ],
+      "fixAvailable": {
+        "name": "css-minimizer-webpack-plugin",
+        "version": "8.0.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "csv-parse",
+      "severity": "moderate",
+      "range": "<7.0.2",
+      "nodes": [
+        "node_modules/csv-parse"
+      ],
+      "fixAvailable": {
+        "name": "csv-parse",
+        "version": "7.0.3",
+        "isSemVerMajor": true
+      },
+      "advisories": [
+        {
+          "title": "node-csv: Prototype replacement still reachable via columns path",
+          "url": "https://github.com/advisories/GHSA-8cw4-87c7-c6xx",
+          "range": "<7.0.2"
+        }
+      ]
+    },
+    {
+      "name": "decode-uri-component",
+      "severity": "high",
+      "range": "<=0.5.0",
+      "nodes": [
+        "node_modules/decode-uri-component"
+      ],
+      "fixAvailable": {
+        "name": "query-string",
+        "version": "10.0.0",
+        "isSemVerMajor": true
+      },
+      "advisories": [
+        {
+          "title": "decode-uri-component: Denial of service via exponential decoding of malformed percent-encoded input",
+          "url": "https://github.com/advisories/GHSA-vcc3-ghjq-m6fr",
+          "range": "<=0.4.2"
+        },
+        {
+          "title": "decode-uri-component vulnerable to denial of service via quadratic replacement of percent-encoded runs",
+          "url": "https://github.com/advisories/GHSA-qr28-fpjm-wq7f",
+          "range": "<=0.5.0"
+        }
+      ]
+    },
+    {
+      "name": "diff",
+      "severity": "low",
+      "range": "6.0.0 - 8.0.2",
+      "nodes": [
+        "node_modules/diff"
+      ],
+      "fixAvailable": {
+        "name": "mocha",
+        "version": "1.9.0",
+        "isSemVerMajor": true
+      },
+      "advisories": [
+        {
+          "title": "jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch",
+          "url": "https://github.com/advisories/GHSA-73rr-hh4g-fpgx",
+          "range": ">=6.0.0 <8.0.3"
+        }
+      ]
+    },
+    {
+      "name": "eslint",
+      "severity": "moderate",
+      "range": "5.14.0 - 9.0.0-rc.0",
+      "nodes": [
+        "node_modules/eslint"
+      ],
+      "fixAvailable": {
+        "name": "eslint",
+        "version": "10.16.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "eslint-config-standard",
+      "severity": "moderate",
+      "range": ">=16.0.0",
+      "nodes": [
+        "node_modules/eslint-config-standard"
+      ],
+      "fixAvailable": {
+        "name": "@vue/eslint-config-standard",
+        "version": "9.0.1",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "eslint-config-standard-jsx",
+      "severity": "moderate",
+      "range": ">=10.0.0",
+      "nodes": [
+        "node_modules/eslint-config-standard-jsx"
+      ],
+      "fixAvailable": {
+        "name": "standard",
+        "version": "12.0.1",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "exceljs",
+      "severity": "high",
+      "range": ">=0.3.1",
+      "nodes": [
+        "node_modules/exceljs"
+      ],
+      "fixAvailable": {
+        "name": "exceljs",
+        "version": "1.7.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "file-entry-cache",
+      "severity": "moderate",
+      "range": "4.0.0 - 7.0.2",
+      "nodes": [
+        "node_modules/file-entry-cache"
+      ],
+      "fixAvailable": {
+        "name": "eslint",
+        "version": "10.16.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "flat-cache",
+      "severity": "moderate",
+      "range": "1.3.4 - 4.0.0",
+      "nodes": [
+        "node_modules/flat-cache"
+      ],
+      "fixAvailable": {
+        "name": "eslint",
+        "version": "10.16.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "glob",
+      "severity": "moderate",
+      "range": "<=14.0.5",
+      "nodes": [
+        "node_modules/@jest/reporters/node_modules/glob",
+        "node_modules/approvals/node_modules/glob",
+        "node_modules/archiver-utils/node_modules/glob",
+        "node_modules/barnard59-base/node_modules/glob",
+        "node_modules/fstream/node_modules/glob",
+        "node_modules/glob",
+        "node_modules/jest-config/node_modules/glob",
+        "node_modules/jest-runtime/node_modules/glob",
+        "node_modules/mocha/node_modules/glob",
+        "node_modules/rimraf/node_modules/glob",
+        "node_modules/shelljs/node_modules/glob",
+        "node_modules/temp/node_modules/glob",
+        "node_modules/test-exclude/node_modules/glob",
+        "node_modules/workbox-build/node_modules/glob",
+        "node_modules/zip-stream/node_modules/glob"
+      ],
+      "fixAvailable": {
+        "name": "glob",
+        "version": "15.0.2",
+        "isSemVerMajor": true
+      },
+      "advisories": [
+        {
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "range": ">=9.0.0 <13.0.7"
+        },
+        {
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "range": "<=14.0.5"
+        }
+      ]
+    },
+    {
+      "name": "jest",
+      "severity": "moderate",
+      "range": ">=19.1.0-alpha.eed82034",
+      "nodes": [
+        "node_modules/jest"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "jest-circus",
+      "severity": "moderate",
+      "range": ">=25.2.4",
+      "nodes": [
+        "node_modules/jest-circus"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "jest-cli",
+      "severity": "moderate",
+      "range": ">=19.1.0-alpha.eed82034",
+      "nodes": [
+        "node_modules/jest-cli"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "jest-config",
+      "severity": "moderate",
+      "range": ">=19.1.0-alpha.eed82034",
+      "nodes": [
+        "node_modules/jest-config"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "jest-resolve-dependencies",
+      "severity": "moderate",
+      "range": ">=27.0.0-next.0",
+      "nodes": [
+        "node_modules/jest-resolve-dependencies"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "jest-runner",
+      "severity": "moderate",
+      "range": ">=24.0.0-alpha.0",
+      "nodes": [
+        "node_modules/jest-runner"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "jest-runtime",
+      "severity": "moderate",
+      "range": ">=24.0.0-alpha.0",
+      "nodes": [
+        "node_modules/jest-runtime"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "jest-snapshot",
+      "severity": "moderate",
+      "range": ">=27.0.0-next.0",
+      "nodes": [
+        "node_modules/@jest/core/node_modules/jest-snapshot",
+        "node_modules/@jest/expect/node_modules/jest-snapshot",
+        "node_modules/jest-circus/node_modules/jest-snapshot",
+        "node_modules/jest-resolve-dependencies/node_modules/jest-snapshot",
+        "node_modules/jest-runtime/node_modules/jest-snapshot",
+        "node_modules/mocha-chai-jest-snapshot/node_modules/jest-snapshot"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "minimatch",
+      "severity": "moderate",
+      "range": "7.0.0 - 11.0.7",
+      "nodes": [
+        "node_modules/approvals/node_modules/minimatch",
+        "node_modules/barnard59-base/node_modules/minimatch",
+        "node_modules/minimatch",
+        "node_modules/workbox-build/node_modules/minimatch",
+        "packages/clownface/node_modules/minimatch",
+        "packages/rdf-parser-csvw-xlsx/node_modules/test-exclude/node_modules/minimatch"
+      ],
+      "fixAvailable": {
+        "name": "glob",
+        "version": "15.0.2",
+        "isSemVerMajor": true
+      },
+      "advisories": [
+        {
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "range": ">=7.0.0 <11.0.1"
+        },
+        {
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "range": ">=7.4.0 <=11.0.7"
+        }
+      ]
+    },
+    {
+      "name": "mocha",
+      "severity": "moderate",
+      "range": ">=1.10.0",
+      "nodes": [
+        "node_modules/mocha",
+        "packages/cube-hierarchy-query/node_modules/mocha"
+      ],
+      "fixAvailable": {
+        "name": "mocha",
+        "version": "1.9.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "mocha-chai-jest-snapshot",
+      "severity": "moderate",
+      "range": ">=1.1.3",
+      "nodes": [
+        "node_modules/mocha-chai-jest-snapshot"
+      ],
+      "fixAvailable": {
+        "name": "mocha-chai-jest-snapshot",
+        "version": "1.1.2",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "query-string",
+      "severity": "high",
+      "range": "5.0.0 - 9.4.1",
+      "nodes": [
+        "node_modules/query-string"
+      ],
+      "fixAvailable": {
+        "name": "query-string",
+        "version": "10.0.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "rimraf",
+      "severity": "moderate",
+      "range": "2.3.0 - 3.0.2 || 4.2.0 - 6.1.3",
+      "nodes": [
+        "node_modules/fstream/node_modules/rimraf",
+        "node_modules/rimraf",
+        "node_modules/temp/node_modules/rimraf"
+      ],
+      "fixAvailable": {
+        "name": "rimraf",
+        "version": "6.1.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "serialize-javascript",
+      "severity": "high",
+      "range": "<=7.1.2",
+      "nodes": [
+        "node_modules/serialize-javascript"
+      ],
+      "fixAvailable": {
+        "name": "mocha",
+        "version": "1.9.0",
+        "isSemVerMajor": true
+      },
+      "advisories": [
+        {
+          "title": "Serialize JavaScript is Vulnerable to RCE via RegExp.flags and Date.prototype.toISOString()",
+          "url": "https://github.com/advisories/GHSA-5c6j-r48x-rmvq",
+          "range": "<=7.0.2"
+        },
+        {
+          "title": "Serialize JavaScript has CPU Exhaustion Denial of Service via crafted array-like objects",
+          "url": "https://github.com/advisories/GHSA-qj8w-gfj5-8c6v",
+          "range": ">=5.0.0 <7.0.5"
+        },
+        {
+          "title": "Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the end of a serialized function body",
+          "url": "https://github.com/advisories/GHSA-m5mm-p8h7-m29v",
+          "range": "<7.1.3"
+        }
+      ]
+    },
+    {
+      "name": "shelljs",
+      "severity": "moderate",
+      "range": "0.7.0 - 0.8.5",
+      "nodes": [
+        "node_modules/shelljs"
+      ],
+      "fixAvailable": {
+        "name": "shelljs",
+        "version": "0.10.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "sockjs",
+      "severity": "moderate",
+      "range": ">=0.3.17",
+      "nodes": [
+        "node_modules/sockjs"
+      ],
+      "fixAvailable": {
+        "name": "webpack-dev-server",
+        "version": "5.2.7",
+        "isSemVerMajor": false
+      },
+      "advisories": []
+    },
+    {
+      "name": "standard",
+      "severity": "moderate",
+      "range": "3.3.0 || 4.1.0 - 4.3.3 || >=13.0.0-0",
+      "nodes": [
+        "node_modules/standard"
+      ],
+      "fixAvailable": {
+        "name": "standard",
+        "version": "12.0.1",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "teeny-request",
+      "severity": "moderate",
+      "range": "3.9.1 - 9.0.0",
+      "nodes": [
+        "node_modules/teeny-request"
+      ],
+      "fixAvailable": {
+        "name": "codecov",
+        "version": "3.3.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "temp",
+      "severity": "moderate",
+      "range": ">=0.8.4",
+      "nodes": [
+        "node_modules/temp"
+      ],
+      "fixAvailable": {
+        "name": "approvals",
+        "version": "6.2.4",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "test-exclude",
+      "severity": "moderate",
+      "range": ">=5.2.0",
+      "nodes": [
+        "node_modules/test-exclude",
+        "packages/clownface/node_modules/test-exclude",
+        "packages/rdf-parser-csvw-xlsx/node_modules/test-exclude"
+      ],
+      "fixAvailable": {
+        "name": "c8",
+        "version": "1.0.1",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "ts-jest",
+      "severity": "moderate",
+      "range": ">=25.10.0-alpha.1",
+      "nodes": [
+        "node_modules/ts-jest"
+      ],
+      "fixAvailable": true,
+      "advisories": []
+    },
+    {
+      "name": "unzipper",
+      "severity": "high",
+      "range": "<=0.12.3",
+      "nodes": [
+        "node_modules/unzipper"
+      ],
+      "fixAvailable": {
+        "name": "exceljs",
+        "version": "1.7.0",
+        "isSemVerMajor": true
+      },
+      "advisories": [
+        {
+          "title": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
+          "url": "https://github.com/advisories/GHSA-2756-j7rr-9464",
+          "range": "<=0.12.3"
+        }
+      ]
+    },
+    {
+      "name": "uuid",
+      "severity": "moderate",
+      "range": "<11.1.1",
+      "nodes": [
+        "node_modules/uuid"
+      ],
+      "fixAvailable": {
+        "name": "exceljs",
+        "version": "1.7.0",
+        "isSemVerMajor": true
+      },
+      "advisories": [
+        {
+          "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+          "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+          "range": "<11.1.1"
+        }
+      ]
+    },
+    {
+      "name": "webpack-dev-server",
+      "severity": "moderate",
+      "range": "<=5.2.7",
+      "nodes": [
+        "node_modules/webpack-dev-server"
+      ],
+      "fixAvailable": {
+        "name": "webpack-dev-server",
+        "version": "5.2.7",
+        "isSemVerMajor": false
+      },
+      "advisories": [
+        {
+          "title": "webpack-dev-server vulnerable to cross-origin source code exposure on non-HTTPS origins",
+          "url": "https://github.com/advisories/GHSA-79cf-xcqc-c78w",
+          "range": "<=5.2.3"
+        },
+        {
+          "title": "webpack-dev-server vulnerable to HMR WebSocket interception via permissive user proxies",
+          "url": "https://github.com/advisories/GHSA-mx8g-39q3-5c79",
+          "range": "<5.2.5"
+        },
+        {
+          "title": "webpack-dev-server vulnerable to cross-site request forgery via internal developer endpoints",
+          "url": "https://github.com/advisories/GHSA-f5vj-f2hx-8m93",
+          "range": "<=5.2.5"
+        },
+        {
+          "title": "webpack-dev-server vulnerable to denial of service via a malformed Host or Origin header",
+          "url": "https://github.com/advisories/GHSA-m28w-2pqf-7qgj",
+          "range": "<=5.2.5"
+        }
+      ]
+    },
+    {
+      "name": "workbox-build",
+      "severity": "moderate",
+      "range": ">=7.4.0",
+      "nodes": [
+        "node_modules/workbox-build"
+      ],
+      "fixAvailable": {
+        "name": "workbox-build",
+        "version": "7.3.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    },
+    {
+      "name": "zip-stream",
+      "severity": "moderate",
+      "range": "0.8.0 - 6.0.1",
+      "nodes": [
+        "node_modules/zip-stream"
+      ],
+      "fixAvailable": {
+        "name": "exceljs",
+        "version": "1.7.0",
+        "isSemVerMajor": true
+      },
+      "advisories": []
+    }
+  ]
+}
