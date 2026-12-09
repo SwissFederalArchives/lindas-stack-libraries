@@ -69,6 +69,13 @@ Install and update dependencies from the repository root. The root
 package-level lockfiles are obsolete and ignored. Run package-specific commands
 with `npm run <script> --workspace @lindas/<package>`.
 
+Browser regression tests exercise the production bundles without public SPARQL
+endpoints. Run `npx playwright install chromium`, `npm run build:browser-tests`,
+then `npm run test:browser`. To use installed Chrome instead, set
+`PLAYWRIGHT_CHANNEL=chrome`. CI runs the same tests and production builds.
+`npm run test:consumer` packs the built CSVW parser, installs it in a temporary
+project using the npm registry, and checks parsing without workspace overrides.
+
 ### Creating a Release
 
 This repository uses [Changesets](https://github.com/changesets/changesets) for version management.
