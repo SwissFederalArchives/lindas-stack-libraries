@@ -22,7 +22,7 @@ const testDataGraph = $rdf.namedNode('urn:hierarchy:test')
 
 export async function startFuseki(this: Context) {
   this.timeout(200000)
-  await compose.upAll()
+  await compose.upAll({ executablePath: 'docker', composeOptions: ['compose'] })
   await waitOn({
     resources: ['http://localhost:3030'],
   })
