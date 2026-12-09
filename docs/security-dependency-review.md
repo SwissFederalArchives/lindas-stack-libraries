@@ -139,3 +139,21 @@ before the dependency upgrades. Linting is blocked by existing missing
 `eslint-plugin-require-extensions` configuration and an ESM/CommonJS mismatch in
 the graph-layout ESLint configuration. These failures are not suppressed or
 represented as passing checks.
+
+### Follow-up regression coverage — 2026-12-09
+
+Six browser regressions now exercise the rebuilt production bundles: executable
+markup removal and safe formatting, RDF literal/IRI rendering after a query,
+tab persistence, endpoint-history suggestions, SPEX settings, and reactive graph
+layout. Eight transport/security checks pass on Node 18 and 22, including
+redirect credential scoping, decompression, cancellation and HTTP errors.
+An isolated consumer installs the packed CSVW parser with its own dependencies
+and no root overrides, then imports it and parses CSV. All 31 existing non-Docker
+build/test tasks pass as well.
+
+CI runs the production builds and focused upgrade checks in an independent job
+and requires that job before release. Browser tests currently cover Chromium;
+this is additional regression evidence, not a guarantee of all-browser safety.
+The exact Fuseki image was retried and remains inaccessible. See the
+[open-PR review](pull-request-review.md) for merge recommendations; nothing was
+merged or approved.
