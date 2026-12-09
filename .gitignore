@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+packages/*/package-lock.json
 
 # Build outputs
 dist/
@@ -27,6 +28,8 @@ yarn-error.log*
 
 # Test coverage
 coverage/
+test-results/
+playwright-report/
 .nyc_output/
 
 # Turbo
