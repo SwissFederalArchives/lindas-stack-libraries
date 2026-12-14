@@ -27,6 +27,7 @@ function getBuilderOptions (webComponent) {
     showImages: boolean(webComponent.showImages, false),
     simplifiedMode: boolean(webComponent.simplifiedMode, false),
     literalFormatting: webComponent.literalFormatting ?? false,
+    rowControls: webComponent.rowControls,
 
     // The following are specific properties not intended to be exposed by the Web component
     ignoreProperties: webComponent.simplifiedMode

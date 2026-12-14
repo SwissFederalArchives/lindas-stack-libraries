@@ -1,10 +1,11 @@
 import { html, nothing } from 'lit'
+import { getRowControl } from '../rowControls.js'
 
 function Entity (entity, options, context, renderedAsRoot) {
   const header = EntityHeader(entity, options,
     context, options.simplifiedMode)
   const rows = entity.rows
-    ? entity.rows.map(row => Row(row, options, context))
+    ? entity.rows.map(row => Row(row, options, context, entity.term))
     : []
 
   if (entity.rows) {
@@ -50,7 +51,7 @@ function EntityHeader (entity, options, context, includeTypes) {
       </div>`
 }
 
-function Row (row, options, context) {
+function Row (row, options, context, subject) {
   const predicatesList = html`
       <ul class="property">
           ${row.properties.map(property => html`
@@ -67,10 +68,18 @@ function Row (row, options, context) {
                   <li>${Entity(value, options, context)}</li>`)}
               </ul>`
 
+  const control = getRowControl(subject, row.properties[0].term, options)
+  const content = control
+    ? html`<div class="value">
+        <div class="row-controls">${control.render({ subject, predicate: control.predicate, values: row.values })}</div>
+        ${valuesList}
+      </div>`
+    : valuesList
+
   return html`
       <div class="row">
           ${predicatesList}
-          ${valuesList}
+          ${content}
       </div>`
 }
 

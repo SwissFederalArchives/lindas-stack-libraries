@@ -106,6 +106,32 @@ remain raw; values are never truncated to meet these formatting limits.
 Intl instances are reused only within one render. No RDF data is cached between
 requests, and formatting performs no additional queries or network requests.
 
+## Property-row controls
+
+Trusted JavaScript hosts can attach controls to a specific RDF subject and
+predicate, without changing RDF data or replacing the entity renderer:
+
+```js
+EntityList({ dataset, terms: [subject] }, {
+  rowControls: [{
+    subject, // RDF/JS NamedNode or BlankNode
+    predicate, // RDF/JS NamedNode
+    render: ({ values }) => html`<span>${values.length} items</span>`
+  }]
+})
+```
+
+Controls appear above the matching row's values. That row stays intact when
+compact grouping is enabled or values would otherwise be split into separate
+rows; unrelated rows keep their existing grouping. Empty controlled properties
+remain visible, while explicitly ignored properties stay hidden. The callback
+also receives `subject` and `predicate`, and may return a Lit template or escaped
+text. It runs only during HTML rendering; no HTML is stored in the RDF model.
+Matching uses RDF term equality (`getRowControl` is exported for custom renderers).
+The `<rdf-entity>` element accepts the same array through its JavaScript
+`rowControls` property, not an HTML attribute. No controls are retained between
+renders. Hosts supply behaviour such as pagination; the library adds no queries.
+
 ## Properties
 
 | Property             | Attribute             | Modifiers | Type      | Default                  | Description                                                                                               |
