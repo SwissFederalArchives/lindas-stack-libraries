@@ -1,4 +1,4 @@
-import { html } from 'lit'
+import { html, nothing } from 'lit'
 
 function Entity (entity, options, context, renderedAsRoot) {
   const header = EntityHeader(entity, options,
@@ -21,13 +21,19 @@ function Entity (entity, options, context, renderedAsRoot) {
   }
 }
 
+function isUnlabeledBlankNode (entity, options) {
+  return entity.term.termType === 'BlankNode' && entity.label.fallbackLabel && !options?.technicalCues
+}
+
 function EntityHeader (entity, options, context, includeTypes) {
+  const unlabeled = isUnlabeledBlankNode(entity, options)
+  if (unlabeled && (!includeTypes || !entity.types?.length)) return nothing
   if (includeTypes) {
     return html`
       <div class="row">
           <ul class="property">
               <li>
-                  ${TermWithCues(entity, options, context)}
+                  ${unlabeled ? 'Type' : TermWithCues(entity, options, context)}
               </li>
           </ul>
           <ul class="value">${(entity.types ?? []).map(value => html`
@@ -113,6 +119,7 @@ function Term (entity, options, context) {
     }
     return html`<span class="literal-value" data-kind="${kind}" title="${entity.term.value}">${text}</span>`
   }
+  const anonymous = entity.term.termType === 'BlankNode' && !options?.technicalCues
 
   function maybeLink () {
     if (entity.term.termType === 'Literal') {
@@ -128,11 +135,17 @@ function Term (entity, options, context) {
   }
 
   const link = maybeLink()
+  const reference = isUnlabeledBlankNode(entity, options)
+  const label = reference ? (link ? '↪' : 'Details unavailable') : entity.label.value
+  if (link && reference) {
+    return html`<a href="${link}" title="View referenced details"
+                   aria-label="View referenced details">${label}</a>`
+  }
   if (link) {
     return html`<a href="${link}"
-                   title="${entity.term.value}">${entity.label.value}</a>`
+                   title="${anonymous ? nothing : entity.term.value}">${label}</a>`
   } else {
-    return html`${entity.label.value}`
+    return html`${label}`
   }
 }
 

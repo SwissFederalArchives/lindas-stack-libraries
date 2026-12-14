@@ -121,3 +121,15 @@ requests, and formatting performs no additional queries or network requests.
 | `highlightLanguage`  | `highlight-language`  |           | `Boolean` | false                    | Highlights literals matching prefered language                                                            |
 | `maxLevel`           | `max-level`           |           | `Number`  | 3                        | The maximum depth of the trees                                                                            |
 | `showImages`         | `show-images`         |           | `Boolean` | false                    | embeds images denoted by schema:image or foaf:img                                                         |
+
+### Blank-node identifiers
+
+Without technical cues, anonymous RDF nodes keep their human-readable label when
+one exists. Unlabeled nodes show their properties directly in the existing nested
+layout, without a heading. Repeated or cyclic references use a small arrow link
+with the accessible name `View referenced details`. Undescribed nodes without a
+navigation target show `Details unavailable`. Generated blank-node identifiers
+are omitted from text and tooltips. Nested values, ordered lists and internal
+links remain available; generated HTML anchors are retained for navigation.
+Enable `technicalCues` (`technical-cues` on the web component) to inspect the
+identifiers. Named-node IRIs, including ordinary fragment identifiers, are unchanged.
