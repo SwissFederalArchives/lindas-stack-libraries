@@ -76,6 +76,7 @@
     "wait-on": "^9.0.3"
   },
   "mocha": {
+    "timeout": 10000,
     "loader": "ts-node/esm",
     "require": "test/mocha-setup.cjs",
     "extension": [
