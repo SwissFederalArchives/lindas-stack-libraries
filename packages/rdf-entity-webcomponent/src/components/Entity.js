@@ -103,6 +103,17 @@ function Term (entity, options, context) {
                                         src="${entity.term.value}"></div>`
   }
 
+  if (entity.term.termType === 'Literal' && entity.presentation) {
+    const { text, kind, machineValue } = entity.presentation
+    if (kind === 'identifier') {
+      return html`<code class="literal-identifier" title="${entity.term.value}">${text}</code>`
+    }
+    if (machineValue && (kind === 'date' || kind === 'dateTime')) {
+      return html`<time datetime="${machineValue}" title="${entity.term.value}">${text}</time>`
+    }
+    return html`<span class="literal-value" data-kind="${kind}" title="${entity.term.value}">${text}</span>`
+  }
+
   function maybeLink () {
     if (entity.term.termType === 'Literal') {
       return undefined

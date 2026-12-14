@@ -26,6 +26,7 @@ function getBuilderOptions (webComponent) {
     maxLevel: webComponent.maxLevel ?? 3,
     showImages: boolean(webComponent.showImages, false),
     simplifiedMode: boolean(webComponent.simplifiedMode, false),
+    literalFormatting: webComponent.literalFormatting ?? false,
 
     // The following are specific properties not intended to be exposed by the Web component
     ignoreProperties: webComponent.simplifiedMode

@@ -16,37 +16,27 @@ function groupRows (rows, options) {
 }
 
 function _groupByValue (rows) {
-  const rowsByObject = new Map()
+  const groups = []
   const eqSet = (a, b) => a.size === b.size &&
     [...a].every(value => b.has(value))
 
-  function hasKey (key1) {
-    for (const [key2] of rowsByObject) {
-      if (eqSet(key1, key2)) {
-        return true
-      }
-    }
-  }
-
-  function get (key1) {
-    for (const [key2, value] of rowsByObject) {
-      if (eqSet(key1, key2)) {
-        return value
-      }
-    }
-  }
-
   for (const row of rows) {
     const objectTarget = rdf.termSet(row.values.map(value => value.term))
-    if (hasKey(objectTarget)) {
-      const currentTarget = get(objectTarget)
-      currentTarget.properties = [
-        ...currentTarget.properties, ...row.properties]
+    // Equal RDF values can have different property-specific presentation rules.
+    // Allocate the extra lookup only when literal formatting is actually used.
+    const formats = row.values.some(value => value.presentation)
+      ? rdf.termMap(row.values.map(value => [value.term, value.presentation?.ruleKey]))
+      : undefined
+    const group = groups.find(candidate => eqSet(objectTarget, candidate.terms) &&
+      ((!formats && !candidate.formats) || (formats && candidate.formats &&
+        [...objectTarget].every(term => formats.get(term) === candidate.formats.get(term)))))
+    if (group) {
+      group.row.properties = [...group.row.properties, ...row.properties]
     } else {
-      rowsByObject.set(objectTarget, row)
+      groups.push({ terms: objectTarget, formats, row })
     }
   }
-  return [...rowsByObject.values()]
+  return groups.map(group => group.row)
 }
 
 export { groupRows }

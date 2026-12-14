@@ -5,6 +5,7 @@ import { getLabel } from './labels.js'
 import { sortRows } from './sort.js'
 import { getTypes } from './types.js'
 import { predicates } from './utils.js'
+import { createLiteralFormatter } from '../literalFormatting.js'
 
 const DEFAULT_LABEL_PROPERTIES = [
   ns.foaf.name, ns.skos.prefLabel, ns.schema.name, ns.rdfs.label]
@@ -55,16 +56,25 @@ function createEntityWithContext (cf, options, context) {
     incomingProperty: undefined
   }
 
-  return getEntity(cf, { ...defaultOptions, ...options },
-    { ...defaultContext, ...context })
+  const mergedOptions = { ...defaultOptions, ...options }
+  return getEntity(cf, mergedOptions, {
+    ...defaultContext,
+    ...context,
+    formatLiteral: context.formatLiteral || createLiteralFormatter(mergedOptions.literalFormatting,
+      mergedOptions.locale || mergedOptions.highlightLanguage || mergedOptions.preferredLanguages?.[0] || 'en')
+  })
 }
 
 function nodeWithLabels (cf, options, context) {
   const label = getLabel(cf, options)
   const renderAs = options.renderAs(cf, options, context)
+  const presentation = context.formatLiteral(cf.term, { property: context.incomingProperty })
 
   return {
-    term: cf.term, ...(label && { label }), ...(renderAs && { renderAs })
+    term: cf.term,
+    ...(label && { label }),
+    ...(renderAs && { renderAs }),
+    ...(presentation && { presentation })
   }
 }
 
