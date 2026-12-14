@@ -1,5 +1,13 @@
 # @zazuko/rdf-entity-webcomponent
 
+## 4.9.0
+
+### Minor Changes
+
+- c9b9380: Allow trusted hosts to render controls for a specific RDF subject and predicate.
+  Controlled properties remain separate from compact grouping, including empty
+  properties, while other resource rendering and the RDF dataset remain unchanged.
+
 ## 4.8.0
 
 ### Minor Changes
