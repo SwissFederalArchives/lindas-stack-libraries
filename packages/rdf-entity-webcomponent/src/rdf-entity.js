@@ -188,6 +188,11 @@ export class RdfEntity extends LitElement {
         type: Object,
         attribute: false,
         required: false
+      },
+      rowControls: {
+        type: Array,
+        attribute: false,
+        required: false
       }
     }
   }

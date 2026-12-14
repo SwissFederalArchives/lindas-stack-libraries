@@ -6,6 +6,7 @@ import { sortRows } from './sort.js'
 import { getTypes } from './types.js'
 import { predicates } from './utils.js'
 import { createLiteralFormatter } from '../literalFormatting.js'
+import { getRowControl, validateRowControls } from '../rowControls.js'
 
 const DEFAULT_LABEL_PROPERTIES = [
   ns.foaf.name, ns.skos.prefLabel, ns.schema.name, ns.rdfs.label]
@@ -48,6 +49,7 @@ function createEntityWithContext (cf, options, context) {
   if (cf.datasets.length !== 1) {
     throw Error('Single pointer required')
   }
+  validateRowControls(options.rowControls)
 
   const defaultContext = {
     level: 0,
@@ -99,7 +101,15 @@ function shouldEmbed (options, context) {
 
 // @TODO this should have the option: Breadth-first in addition to Depth-first
 function getRows (cf, options, context) {
-  return predicates(cf)
+  const properties = predicates(cf)
+  // An empty controlled property still needs its host-supplied controls. This
+  // creates presentation metadata only; no triples are added to the dataset.
+  for (const control of options.rowControls || []) {
+    if (control.subject.equals(cf.term) && !properties.some(property => property.equals(control.predicate))) {
+      properties.push(control.predicate)
+    }
+  }
+  return properties
     .filter(property => !options.ignoreProperties.has(property))
     .map(property => {
       const labeledProperty = nodeWithLabels(cf.node(property), options,
@@ -134,6 +144,7 @@ function getRows (cf, options, context) {
       })
       return {
         ...(renderAsList && { renderAs: 'List' }),
+        ...(getRowControl(cf.term, property, options) && { keepSeparate: true }),
         properties: [labeledProperty],
         values
       }
