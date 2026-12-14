@@ -164,6 +164,11 @@ export class RdfEntity extends LitElement {
         type: Boolean,
         attribute: 'simplified-mode',
         required: false
+      },
+      literalFormatting: {
+        type: Object,
+        attribute: false,
+        required: false
       }
     }
   }
