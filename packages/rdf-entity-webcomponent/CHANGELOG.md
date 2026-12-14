@@ -1,5 +1,26 @@
 # @zazuko/rdf-entity-webcomponent
 
+## 4.8.0
+
+### Minor Changes
+
+- ffe50a8: Add opt-in literal formatting with configurable property/datatype renderer rules.
+  Provide localised dates, dateTimes, exact numeric display, booleans, monospace
+  identifiers and explicit missing values. Preserve RDF terms and raw fallbacks,
+  keep compact groups with different presentation policies separate, and reuse Intl
+  instances within a render without caching RDF data between requests.
+
+### Patch Changes
+
+- 3cf10c0: Show unlabeled blank-node properties directly without a fallback heading. Preserve
+  human labels, accessible links for repeated/cyclic references, simplified-mode
+  types and technical-mode identifier inspection.
+- daac091: Explain resource-label language in technical mode and subtly highlight a language
+  that does not match the requested language range. Untagged labels remain neutral.
+- 031f636: Wrap resource-page prose at normal word boundaries while allowing long IRIs and
+  identifiers to fit narrow columns. Keep preformatted whitespace with local
+  horizontal scrolling, preserving displayed values and link targets.
+
 The `@lindas` package version was aligned to 4.7.0 in [#18](https://github.com/SwissFederalArchives/lindas-stack-libraries/pull/18). Older entries below retain the upstream release history.
 
 ## 4.7.1

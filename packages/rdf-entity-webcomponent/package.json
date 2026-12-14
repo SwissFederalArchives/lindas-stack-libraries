@@ -1,6 +1,6 @@
 {
   "name": "@lindas/rdf-entity-webcomponent",
-  "version": "4.7.1",
+  "version": "4.8.0",
   "description": "RDF Entity Web Component",
   "type": "module",
   "main": "index.js",
