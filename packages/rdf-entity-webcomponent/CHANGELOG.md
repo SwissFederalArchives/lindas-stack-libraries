@@ -1,5 +1,7 @@
 # @zazuko/rdf-entity-webcomponent
 
+The `@lindas` package version was aligned to 4.7.0 in [#18](https://github.com/SwissFederalArchives/lindas-stack-libraries/pull/18). Older entries below retain the upstream release history.
+
 ## 4.7.1
 
 ### Patch Changes
