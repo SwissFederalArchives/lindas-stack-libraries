@@ -133,3 +133,15 @@ are omitted from text and tooltips. Nested values, ordered lists and internal
 links remain available; generated HTML anchors are retained for navigation.
 Enable `technicalCues` (`technical-cues` on the web component) to inspect the
 identifiers. Named-node IRIs, including ordinary fragment identifiers, are unchanged.
+### Label language diagnostics
+
+With `technicalCues` enabled, resource labels expose their selected language.
+A tag outside `highlightLanguage` (or the first `preferredLanguages` entry) is
+highlighted subtly; its tooltip reports both actual and requested language tags.
+Language ranges are case-insensitive: `de` accepts `de-CH`, while `de-CH` falling
+back to `de` is marked. Wildcard/no language preference has no mismatch warning.
+Labels without a language tag show neutral `untagged` metadata. This describes
+which label was selected; it does not assert that other labels do not exist.
+Literal annotations and readable-mode labels are unchanged. The optional CSS
+variables `--language-fallback-background` and `--language-fallback-color` allow
+the highlight to be themed. No extra label lookup is needed.

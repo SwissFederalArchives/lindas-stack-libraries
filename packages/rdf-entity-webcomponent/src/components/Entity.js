@@ -81,8 +81,8 @@ function TermWithCues (entity, options, context) {
   }
   spans.push(Term(entity, options, context))
 
-  if (entity.label.language && options?.technicalCues) {
-    spans.push(html`<span class="language">${entity.label.language}</span>`)
+  if (options?.technicalCues && (entity.label.language || entity.label.property)) {
+    spans.push(LanguageCue(entity, options))
   }
   if (entity.label.datatype && options?.technicalCues) {
     spans.push(html`<span class="datatype">${entity.label.datatype.vocab}
@@ -100,6 +100,23 @@ function TermWithCues (entity, options, context) {
 
   return html`
       <div>${spans}</div>`
+}
+
+function LanguageCue (entity, options) {
+  const actual = entity.label.language
+  // Literal language annotations keep their existing presentation. The extra
+  // diagnostic explains the selected name of a resource, not every RDF value.
+  if (!entity.label.property) return html`<span class="language">${actual}</span>`
+  const requested = options.highlightLanguage || options.preferredLanguages?.[0]
+  const range = typeof requested === 'string' ? requested.toLowerCase() : ''
+  const mismatch = actual && range && range !== '*' &&
+    actual.toLowerCase() !== range && !actual.toLowerCase().startsWith(range + '-')
+  const title = `Label language: ${actual || 'unspecified'}${range ? `; requested: ${requested}` : ''}.`
+  if (mismatch) {
+    return html`<mark class="language language-fallback" title="${title}"
+                      tabindex="0" aria-label="${title}">${actual}</mark>`
+  }
+  return html`<span class="language" title="${title}">${actual || 'untagged'}</span>`
 }
 
 function Term (entity, options, context) {
