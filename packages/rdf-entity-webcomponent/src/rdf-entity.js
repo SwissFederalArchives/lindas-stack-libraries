@@ -50,10 +50,23 @@ export class RdfEntity extends LitElement {
       justify-content: space-around;
     }
     
+    /* Prefer spaces in prose; keep long IRIs and identifiers inside flex columns. */
+    .entity-header,
+    .row > .property,
+    .row > .value {
+      min-width: 0;
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .row > .value pre {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
     .row > .property {
       align-self: flex-start;
       width: 35%;
-      word-break: break-all;
       margin-left: 1%;
       margin-right: 1rem;
       margin-top: 1rem;
@@ -62,9 +75,7 @@ export class RdfEntity extends LitElement {
 
     /* Values */
     .row > .value {
-      wrap-option: wrap;
       width: 65%;
-      word-break: break-all;
       margin-left: 1rem;
       margin-right: auto;
       margin-top: 1rem;
