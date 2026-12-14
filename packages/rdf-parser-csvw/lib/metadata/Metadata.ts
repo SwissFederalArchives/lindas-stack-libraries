@@ -1,6 +1,7 @@
 import type { DatasetCore } from '@rdfjs/types'
-import namespace, { NS } from '../namespace.js'
-import { Factory } from '../Factory.js'
+import type { NS } from '../namespace.js'
+import namespace from '../namespace.js'
+import type { Factory } from '../Factory.js'
 import TableSchema from './TableSchema.js'
 
 interface Options {

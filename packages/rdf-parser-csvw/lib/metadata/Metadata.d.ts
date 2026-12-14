@@ -1,6 +1,6 @@
 import type { DatasetCore } from '@rdfjs/types';
-import { NS } from '../namespace.js';
-import { Factory } from '../Factory.js';
+import type { NS } from '../namespace.js';
+import type { Factory } from '../Factory.js';
 import TableSchema from './TableSchema.js';
 interface Options {
     baseIRI: string;

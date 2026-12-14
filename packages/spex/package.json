@@ -7,7 +7,7 @@
     "serve": "vite",
     "build:app": "vite build",
     "build:lib": "vite build -c vite.umd.config.js",
-    "lint": "eslint --ext .js,.vue --ignore-path .gitignore --fix src",
+    "lint": "eslint --ext .ts,.vue --ignore-path .gitignore src",
     "prepack": "npm run build:lib",
     "release": "changeset publish",
     "build": "tsc",

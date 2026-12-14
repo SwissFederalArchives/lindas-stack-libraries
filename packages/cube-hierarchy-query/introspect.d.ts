@@ -1,4 +1,4 @@
-import { Construct } from '@tpluscode/sparql-builder';
+import type { Construct } from '@tpluscode/sparql-builder';
 import type { GraphPointer } from 'clownface';
 /**
  * Creates a query to find properties connecting the given hierarchy

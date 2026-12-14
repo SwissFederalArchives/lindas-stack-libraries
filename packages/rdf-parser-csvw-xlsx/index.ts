@@ -1,8 +1,9 @@
 import type { Readable } from 'stream'
 import assign from 'lodash/assign.js'
-import { Options as CsvwOptions } from '@lindas/rdf-parser-csvw'
+import type { Options as CsvwOptions } from '@lindas/rdf-parser-csvw'
 import ObjectParserTransform from '@lindas/rdf-parser-csvw/lib/ObjectParserTransform.js'
-import XlsxToObjectTransform, { Options as XlsxOptions } from './lib/XlsxToObjectTransform.js'
+import type { Options as XlsxOptions } from './lib/XlsxToObjectTransform.js'
+import XlsxToObjectTransform from './lib/XlsxToObjectTransform.js'
 
 type Options = XlsxOptions & CsvwOptions
 

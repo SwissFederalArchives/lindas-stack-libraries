@@ -1,8 +1,8 @@
 import { Transform } from 'readable-stream';
 import type { BlankNode, DatasetCore, NamedNode, Quad } from '@rdfjs/types';
-import TableSchema from './metadata/TableSchema.js';
-import Metadata from './metadata/Metadata.js';
-import { Factory } from './Factory.js';
+import type TableSchema from './metadata/TableSchema.js';
+import type Metadata from './metadata/Metadata.js';
+import type { Factory } from './Factory.js';
 interface Options {
     baseIRI?: string;
     factory?: Factory;

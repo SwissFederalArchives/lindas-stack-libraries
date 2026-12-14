@@ -7,7 +7,8 @@ module.exports = {
     'plugin:vue/vue3-essential',
   ],
   parserOptions: {
-    parser: '@babel/eslint-parser'
+    ecmaVersion: 2022,
+    sourceType: 'module'
   },
   rules: {
     'no-console': process.env.NODE_ENV === 'production' ? 'warn' : 'off',

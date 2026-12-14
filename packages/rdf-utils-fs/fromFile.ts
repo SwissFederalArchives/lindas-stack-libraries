@@ -3,7 +3,7 @@ import { extname } from 'path'
 import url from 'url'
 import type { Environment } from '@rdfjs/environment/Environment.js'
 import type { FormatsFactory } from '@rdfjs/formats/Factory.js'
-import { Readable } from 'readable-stream'
+import type { Readable } from 'readable-stream'
 import type { Stream } from '@rdfjs/types'
 import defaults from './defaults.js'
 

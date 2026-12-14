@@ -1,8 +1,9 @@
-import { Term } from 'rdf-js'
-import rdf from '@zazuko/env'
+import type { Term } from '@rdfjs/types'
+import rdf from '@lindas/env'
 import type { MultiPointer } from 'clownface'
-import { sparql, SparqlTemplateResult } from '@tpluscode/sparql-builder'
-import { meta } from '@zazuko/vocabulary-extras-builders'
+import type { SparqlTemplateResult } from '@tpluscode/sparql-builder'
+import { sparql } from '@tpluscode/sparql-builder'
+import { meta } from '@lindas/vocabulary-extras-builders'
 import { requiredPath } from './firstLevel.js'
 import { parent } from './variable.js'
 

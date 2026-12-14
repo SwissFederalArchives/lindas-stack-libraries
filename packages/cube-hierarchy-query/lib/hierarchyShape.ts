@@ -1,7 +1,7 @@
-import { NamedNode, Term } from 'rdf-js'
-import rdf from '@zazuko/env'
+import type { NamedNode, Term } from '@rdfjs/types'
+import rdf from '@lindas/env'
 import type { GraphPointer } from 'clownface'
-import { meta } from '@zazuko/vocabulary-extras-builders'
+import { meta } from '@lindas/vocabulary-extras-builders'
 import { isGraphPointer, isNamedNode } from 'is-graph-pointer'
 import { s2q } from '@hydrofoil/shape-to-query'
 

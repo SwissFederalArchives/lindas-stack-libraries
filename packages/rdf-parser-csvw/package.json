@@ -5,7 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "lint": "eslint . --ignore-path .gitignore --quiet",
+    "lint": "eslint --ext .ts,.js . --ignore-path .gitignore --quiet",
     "test": "mocha --ignore test/spec.test.js",
     "test:w3c": "mocha test/spec.test.js --delay",
     "release": "changeset publish",

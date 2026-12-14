@@ -1,7 +1,7 @@
-import { NamedNode, Term, DatasetCoreFactory } from 'rdf-js';
+import type { NamedNode, Term, DatasetCoreFactory } from '@rdfjs/types';
 import type { GraphPointer } from 'clownface';
-import { Describe } from '@tpluscode/sparql-builder';
-import { StreamClient } from 'sparql-http-client';
+import type { Describe } from '@tpluscode/sparql-builder';
+import type { StreamClient } from 'sparql-http-client';
 /**
  * Creates a query to find an example resource found at the given level in hierarchy
  *

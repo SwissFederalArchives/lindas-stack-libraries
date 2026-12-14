@@ -1,5 +1,8 @@
 # Security dependency review
 
+Historical review. See the [December 14 follow-up](security-followup-2026-12-14.md)
+for the fresh audit, repaired lint checks and completed integration validation.
+
 Checked on 2026-12-08 against committed revision
 `310e4b524403f443b2b109a1c60edd103648e5fa` and the local upgrade branch.
 This is a dependency and upgrade compatibility review, not a complete source-code

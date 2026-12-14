@@ -1,7 +1,7 @@
 import { Source } from 'rdf-cube-view-query'
 import { meta } from '@lindas/vocabulary-extras-builders'
 import StreamClient from 'sparql-http-client'
-import { MultiPointer } from 'clownface'
+import type { MultiPointer } from 'clownface'
 import $rdf from '@lindas/env'
 import argparse from 'argparse'
 import { children } from '../resources.js'

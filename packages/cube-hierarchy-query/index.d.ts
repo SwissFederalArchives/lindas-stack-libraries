@@ -1,8 +1,8 @@
-import { DatasetCoreFactory, NamedNode } from 'rdf-js';
+import type { DatasetCoreFactory, NamedNode } from '@rdfjs/types';
 import type { GraphPointer } from 'clownface';
 import type StreamClient from 'sparql-http-client';
-import { Options as ShapeToQueryOptions } from '@hydrofoil/shape-to-query';
-import { PropertyWithConstraints } from './lib/hierarchyShape.js';
+import type { Options as ShapeToQueryOptions } from '@hydrofoil/shape-to-query';
+import type { PropertyWithConstraints } from './lib/hierarchyShape.js';
 export declare class HierarchyNode {
     readonly resource: GraphPointer;
     private hierarchyLevel;

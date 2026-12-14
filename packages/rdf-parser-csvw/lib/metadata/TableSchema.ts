@@ -1,12 +1,14 @@
 /* eslint-disable camelcase */
 import URL from 'url'
 import difference from 'lodash/difference.js'
-import uriTemplate, { URITemplate } from 'uri-templates'
+import type { URITemplate } from 'uri-templates'
+import uriTemplate from 'uri-templates'
 import type { BlankNode, DatasetCore, NamedNode, Quad_Object, Term } from '@rdfjs/types'
 import type { GraphPointer } from 'clownface'
-import namespace, { NS } from '../namespace.js'
+import type { NS } from '../namespace.js'
+import namespace from '../namespace.js'
 import parseDateTime from '../parseDateTime.js'
-import { Factory } from '../Factory.js'
+import type { Factory } from '../Factory.js'
 
 const defaultColumnNames = new Set(['_column', '_sourceColumn', '_row', '_sourceRow', '_name'])
 

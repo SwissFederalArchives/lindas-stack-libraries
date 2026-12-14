@@ -1,7 +1,7 @@
-import uriTemplate, { URITemplate } from 'uri-templates';
+import type { URITemplate } from 'uri-templates';
 import type { BlankNode, DatasetCore, NamedNode, Quad_Object, Term } from '@rdfjs/types';
 import type { GraphPointer } from 'clownface';
-import { Factory } from '../Factory.js';
+import type { Factory } from '../Factory.js';
 interface Options {
     baseIRI: string;
     factory: Factory;
@@ -45,7 +45,7 @@ export default class TableSchema {
     private readonly strictPropertyEscaping;
     constructor(dataset: DatasetCore, { root, baseIRI, factory, timezone, strictPropertyEscaping }: Options);
     parseAboutUrl(): ((row: Row) => NamedNode<string>) | undefined;
-    parsePropertyUrl(): uriTemplate.URITemplate | undefined;
+    parsePropertyUrl(): URITemplate | undefined;
     parseColumns(): void;
     parseDatatype(node: Term): Datatype;
     columns({ contentLine, row }: {

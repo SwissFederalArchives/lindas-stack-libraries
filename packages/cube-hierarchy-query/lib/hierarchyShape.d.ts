@@ -1,4 +1,4 @@
-import { NamedNode } from 'rdf-js';
+import type { NamedNode } from '@rdfjs/types';
 import type { GraphPointer } from 'clownface';
 export type PropertyWithConstraints = [
     NamedNode,

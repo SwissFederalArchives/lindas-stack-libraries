@@ -5,7 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "lint": "eslint . --quiet --ignore-path .gitignore",
+    "lint": "eslint --ext .ts . --quiet --ignore-path .gitignore",
     "test": "c8 --reporter=lcov --reporter=text-summary mocha test",
     "release": "changeset publish",
     "prepack": "tsc"

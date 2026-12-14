@@ -1,5 +1,5 @@
 import type { DatasetCore } from '@rdfjs/types';
-import { Factory } from '../Factory.js';
+import type { Factory } from '../Factory.js';
 import Metadata from './Metadata.js';
 interface Options {
     baseIRI: string;

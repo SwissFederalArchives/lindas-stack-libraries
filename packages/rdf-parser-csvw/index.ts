@@ -3,8 +3,9 @@ import type { DatasetCore } from '@rdfjs/types'
 import CsvParser from './lib/CsvParser.js'
 import parseMetadata from './lib/metadata/index.js'
 import ObjectParserTransform from './lib/ObjectParserTransform.js'
-import Metadata from './lib/metadata/Metadata.js'
-import rdf, { Factory } from './lib/Factory.js'
+import type Metadata from './lib/metadata/Metadata.js'
+import type { Factory } from './lib/Factory.js'
+import rdf from './lib/Factory.js'
 
 export interface Options {
   baseIRI?: string

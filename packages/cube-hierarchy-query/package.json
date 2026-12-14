@@ -39,6 +39,7 @@
     "@hydrofoil/shape-to-query": "^0.13.1",
     "@lindas/env": "*",
     "@lindas/vocabulary-extras-builders": "*",
+    "@rdfjs/types": "^1.1.2",
     "@tpluscode/sparql-builder": "^2.0.3",
     "@types/sparql-http-client": "^3",
     "clownface-shacl-path": "^2.1.0",

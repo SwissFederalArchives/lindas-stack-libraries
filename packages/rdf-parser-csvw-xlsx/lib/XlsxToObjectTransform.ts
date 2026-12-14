@@ -1,4 +1,6 @@
 import { Transform } from 'readable-stream'
+// ExcelJS is CommonJS; Node supplies module.exports as its ESM default export.
+// eslint-disable-next-line import/default
 import ExcelJS from 'exceljs'
 
 export interface Options {
