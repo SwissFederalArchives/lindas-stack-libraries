@@ -32,11 +32,14 @@ describe('resource label language diagnostics', () => {
       assert.include(html, 'https://example.test/canton/1')
     })
   }
-  it('keeps readable mode free of badges and diagnostic text', () => {
+  it('retains the language in readable mode without technical diagnostics or dimming', () => {
     const html = renderLabel('de', { technicalCues: false })
     assert.notInclude(html, 'language-fallback')
     assert.notInclude(html, 'Label language:')
     assert.notInclude(html, 'untagged')
+    assert.include(html, '<span class="language">de</span>')
+    assert.notInclude(html, 'bring-down')
+    assert.include(html, 'lang="de"')
     assert.include(html, '>Zürich</a>')
   })
   it('keeps matching tags neutral', () => {

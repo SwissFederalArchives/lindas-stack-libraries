@@ -7,6 +7,7 @@ import { getTypes } from './types.js'
 import { predicates } from './utils.js'
 import { createLiteralFormatter } from '../literalFormatting.js'
 import { getRowControl, validateRowControls } from '../rowControls.js'
+import { createLiteralLanguageFilter } from '../literalLanguages.js'
 
 const DEFAULT_LABEL_PROPERTIES = [
   ns.foaf.name, ns.skos.prefLabel, ns.schema.name, ns.rdfs.label]
@@ -62,6 +63,7 @@ function createEntityWithContext (cf, options, context) {
   return getEntity(cf, mergedOptions, {
     ...defaultContext,
     ...context,
+    filterLiteralLanguages: context.filterLiteralLanguages || createLiteralLanguageFilter(mergedOptions.literalLanguages),
     formatLiteral: context.formatLiteral || createLiteralFormatter(mergedOptions.literalFormatting,
       mergedOptions.locale || mergedOptions.highlightLanguage || mergedOptions.preferredLanguages?.[0] || 'en')
   })
@@ -131,7 +133,9 @@ function getRows (cf, options, context) {
           })
       }
 
-      const values = terms.map(term => {
+      // List items form a sequence, not a set of alternative translations.
+      const visibleTerms = renderAsList ? terms : context.filterLiteralLanguages(terms)
+      const values = visibleTerms.map(term => {
         const isCanEmbed = canEmbed(options, childContext)(term)
         const isShouldEmbed = shouldEmbed(options, childContext)(term)
 
