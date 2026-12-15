@@ -42,11 +42,11 @@ describe('literal language selection', () => {
     it(`selects all matching texts per property independently of technicalCues=${technicalCues}`, () => {
       const dataset = fixture()
       const before = [...dataset]
-      const entity = build(dataset, { literalLanguages: ['de', 'fr', 'en'], technicalCues })
+      const entity = build(dataset, { filterLanguages: true, preferredLanguages: ['de', 'fr', 'en'], technicalCues })
       assert.sameMembers(values(entity, description), ['Deutsch eins', 'Deutsch zwei', 'Neutral', '0', '2024-01-01', 'https://example.test/related'])
       assert.deepEqual(values(entity, ns.schema.alternateName), ['Seulement français'])
       assert.deepEqual([...dataset], before)
-      const output = html(dataset, { literalLanguages: ['de', 'fr', 'en'], technicalCues })
+      const output = html(dataset, { filterLanguages: true, preferredLanguages: ['de', 'fr', 'en'], technicalCues })
       assert.include(output, '>fr</span>')
       assert.notInclude(output, 'Only English')
       assert.notInclude(output, 'Français')
@@ -55,23 +55,23 @@ describe('literal language selection', () => {
 
   it('supports case-insensitive language families and regional fallbacks', () => {
     const terms = [rdf.literal('Swiss', 'de-CH'), rdf.literal('German', 'de'), rdf.literal('English', 'en')]
-    assert.deepEqual(createLiteralLanguageFilter(['DE'])(terms), terms.slice(0, 2))
-    assert.deepEqual(createLiteralLanguageFilter(['de-CH', 'en'])(terms), terms.slice(0, 1))
-    assert.deepEqual(createLiteralLanguageFilter(['de-AT', 'en'])(terms), terms.slice(0, 2))
+    assert.deepEqual(createLiteralLanguageFilter({ filterLanguages: true, preferredLanguages: ['DE'] })(terms), terms.slice(0, 2))
+    assert.deepEqual(createLiteralLanguageFilter({ filterLanguages: true, preferredLanguages: ['de-CH', 'en'] })(terms), terms.slice(0, 1))
+    assert.deepEqual(createLiteralLanguageFilter({ filterLanguages: true, preferredLanguages: ['de-AT', 'en'] })(terms), terms.slice(0, 2))
   })
 
   it('chooses a deterministic available language when none of the priorities match', () => {
     const terms = [rdf.literal('Italiano', 'it'), rdf.literal('Deutsch', 'de')]
-    const choose = createLiteralLanguageFilter(['es'])
+    const choose = createLiteralLanguageFilter({ filterLanguages: true, preferredLanguages: ['es'] })
     assert.equal(choose(terms)[0].language, 'de')
     assert.equal(choose([...terms].reverse())[0].language, 'de')
-    assert.equal(createLiteralLanguageFilter(['*', 'it'])(terms)[0].language, 'de')
-    assert.equal(createLiteralLanguageFilter(['it', '*'])(terms)[0].language, 'it')
+    assert.equal(createLiteralLanguageFilter({ filterLanguages: true, preferredLanguages: ['*', 'it'] })(terms)[0].language, 'de')
+    assert.equal(createLiteralLanguageFilter({ filterLanguages: true, preferredLanguages: ['it', '*'] })(terms)[0].language, 'it')
   })
 
   it('retains ordered RDF lists, including their other-language items', () => {
     const pointer = toClownface('<https://example.test/record> <http://schema.org/description> ("Deutsch"@de "English"@en) .', root)
-    const entity = createEntity(pointer, { ...options, literalLanguages: ['de'], embedLists: true })
+    const entity = createEntity(pointer, { ...options, filterLanguages: true, preferredLanguages: ['de'], embedLists: true })
     assert.deepEqual(values(entity, description), ['Deutsch', 'English'])
   })
 
@@ -83,8 +83,14 @@ describe('literal language selection', () => {
   })
 
   it('passes the optional policy through the Web Component and rejects malformed policies', () => {
-    assert.deepEqual(getBuilderOptions({ literalLanguages: ['de', 'en'] }).literalLanguages, ['de', 'en'])
-    for (const invalid of ['de', [null], ['not_a_language']]) assert.throws(() => build(fixture(), { literalLanguages: invalid }))
-    for (const literalLanguages of [undefined, null, []]) assert.lengthOf(values(build(fixture(), { literalLanguages }), description), 8)
+    assert.equal(getBuilderOptions({ filterLanguages: true }).filterLanguages, true)
+    assert.equal(getBuilderOptions({}).filterLanguages, false)
+    for (const preferredLanguages of ['de', [null], ['not_a_language']]) {
+      assert.throws(() => build(fixture(), { filterLanguages: true, preferredLanguages }))
+    }
+    assert.throws(() => build(fixture(), { filterLanguages: 'true' }), /filterLanguages must be a boolean/)
+    for (const filterLanguages of [undefined, false]) assert.lengthOf(values(build(fixture(), { filterLanguages }), description), 8)
+    assert.sameMembers(values(build(fixture(), { filterLanguages: true, preferredLanguages: [] }), description),
+      ['Deutsch eins', 'Deutsch zwei', 'Neutral', '0', '2024-01-01', 'https://example.test/related'])
   })
 })
