@@ -70,7 +70,7 @@ function createEntityWithContext (cf, options, context) {
 }
 
 function nodeWithLabels (cf, options, context) {
-  const label = getLabel(cf, options)
+  const label = getLabel(cf, options, context.filterLiteralLanguages)
   const renderAs = options.renderAs(cf, options, context)
   const presentation = context.formatLiteral(cf.term, { property: context.incomingProperty })
 
