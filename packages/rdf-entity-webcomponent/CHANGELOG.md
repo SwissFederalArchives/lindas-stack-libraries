@@ -1,5 +1,14 @@
 # @zazuko/rdf-entity-webcomponent
 
+## 4.10.0
+
+### Minor Changes
+
+- 7d7c1d6: Keep text language tags visible in readable mode and support opt-in translation selection
+  using the existing preferredLanguages priorities. Preserve untagged values, non-text values and ordered
+  RDF lists. Resource names follow the same language fallback policy as property values.
+  In technical mode, identify untagged text consistently.
+
 ## 4.9.0
 
 ### Minor Changes
