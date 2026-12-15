@@ -63,7 +63,7 @@ function createEntityWithContext (cf, options, context) {
   return getEntity(cf, mergedOptions, {
     ...defaultContext,
     ...context,
-    filterLiteralLanguages: context.filterLiteralLanguages || createLiteralLanguageFilter(mergedOptions.literalLanguages),
+    filterLiteralLanguages: context.filterLiteralLanguages || createLiteralLanguageFilter(mergedOptions),
     formatLiteral: context.formatLiteral || createLiteralFormatter(mergedOptions.literalFormatting,
       mergedOptions.locale || mergedOptions.highlightLanguage || mergedOptions.preferredLanguages?.[0] || 'en')
   })

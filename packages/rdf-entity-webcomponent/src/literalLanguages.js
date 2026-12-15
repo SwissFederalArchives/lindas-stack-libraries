@@ -1,10 +1,11 @@
 /** Select a language for unordered property values without changing RDF data. */
-export const createLiteralLanguageFilter = languages => {
-  if (languages == null) return terms => terms
-  if (!Array.isArray(languages) || languages.some(language => typeof language !== 'string')) {
-    throw new TypeError('literalLanguages must be an array of language tags')
+export const createLiteralLanguageFilter = ({ filterLanguages = false, preferredLanguages = ['en'] } = {}) => {
+  if (typeof filterLanguages !== 'boolean') throw new TypeError('filterLanguages must be a boolean')
+  if (!filterLanguages) return terms => terms
+  if (!Array.isArray(preferredLanguages) || preferredLanguages.some(language => typeof language !== 'string')) {
+    throw new TypeError('preferredLanguages must be an array of language tags')
   }
-  const ranges = languages.flatMap(language => {
+  const ranges = preferredLanguages.flatMap(language => {
     if (language === '*') return ['*']
     const parts = Intl.getCanonicalLocales(language)[0].toLowerCase().split('-')
     const result = []
@@ -14,7 +15,6 @@ export const createLiteralLanguageFilter = languages => {
     }
     return result
   })
-  if (!ranges.length) return terms => terms
   const matches = (tag, range) => tag === range || tag.startsWith(range + '-')
   return terms => {
     const available = [...new Set(terms.filter(term => term.termType === 'Literal' && term.language)

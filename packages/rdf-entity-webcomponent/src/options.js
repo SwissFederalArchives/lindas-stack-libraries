@@ -19,7 +19,7 @@ function getBuilderOptions (webComponent) {
   return {
     technicalCues: boolean(webComponent.technicalCues, false),
     preferredLanguages,
-    literalLanguages: webComponent.literalLanguages,
+    filterLanguages: boolean(webComponent.filterLanguages, false),
     highlightLanguage,
     embedLists: boolean(webComponent.embedLists, false),
     embedNamedNodes: boolean(webComponent.embedNamedNodes, false),

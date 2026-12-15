@@ -16,7 +16,7 @@ function getSecondary (primary, dataset) {
 function createModel ({ dataset, terms }, options = {}) {
   const visited = rdf.termSet()
   const entities = []
-  const filterLiteralLanguages = createLiteralLanguageFilter(options.literalLanguages)
+  const filterLiteralLanguages = createLiteralLanguageFilter(options)
   const formatLiteral = createLiteralFormatter(options.literalFormatting,
     options.locale || options.highlightLanguage || options.preferredLanguages?.[0] || 'en')
 
