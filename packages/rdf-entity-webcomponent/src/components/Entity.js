@@ -1,5 +1,6 @@
 import { html, nothing } from 'lit'
 import { getRowControl } from '../rowControls.js'
+import { ns } from '../namespaces.js'
 
 function Entity (entity, options, context, renderedAsRoot) {
   const header = EntityHeader(entity, options,
@@ -90,7 +91,8 @@ function TermWithCues (entity, options, context) {
   }
   spans.push(Term(entity, options, context))
 
-  if (options?.technicalCues && (entity.label.language || entity.label.property)) {
+  const untaggedText = entity.term.termType === 'Literal' && entity.term.datatype?.equals(ns.xsd.string)
+  if (entity.label.language || (options?.technicalCues && (entity.label.property || untaggedText))) {
     spans.push(LanguageCue(entity, options))
   }
   if (entity.label.datatype && options?.technicalCues) {
@@ -98,24 +100,24 @@ function TermWithCues (entity, options, context) {
         :${entity.label.datatype.value}</span>`)
   }
 
-  if (options?.highlightLanguage && entity.label.language) {
+  if (options?.technicalCues && options.highlightLanguage && entity.label.language) {
     const isHighLight = entity.label.language === options.highlightLanguage
     return isHighLight
       ? html`
-                <div>${spans}</div>`
+                <div lang=${entity.label.language}>${spans}</div>`
       : html`
-                <div class="bring-down">${spans}</div>`
+                <div class="bring-down" lang=${entity.label.language}>${spans}</div>`
   }
 
+  if (entity.label.language) return html`<div lang=${entity.label.language}>${spans}</div>`
   return html`
       <div>${spans}</div>`
 }
 
 function LanguageCue (entity, options) {
   const actual = entity.label.language
-  // Literal language annotations keep their existing presentation. The extra
-  // diagnostic explains the selected name of a resource, not every RDF value.
-  if (!entity.label.property) return html`<span class="language">${actual}</span>`
+  // Language is content information; detailed fallback diagnostics are technical.
+  if (!entity.label.property || !options?.technicalCues) return html`<span class="language">${actual || 'untagged'}</span>`
   const requested = options.highlightLanguage || options.preferredLanguages?.[0]
   const range = typeof requested === 'string' ? requested.toLowerCase() : ''
   const mismatch = actual && range && range !== '*' &&

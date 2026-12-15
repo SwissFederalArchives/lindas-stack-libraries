@@ -167,6 +167,9 @@ export class RdfEntity extends LitElement {
       preferredLanguages: {
         type: Array, attribute: 'preferred-languages', required: false
       },
+      literalLanguages: {
+        type: Array, attribute: 'literal-languages', required: false
+      },
       embedNamedNodes: {
         type: Boolean, attribute: 'embed-named-nodes', required: false
       },

@@ -1,6 +1,7 @@
 import rdf from './rdf-ext.js'
 import { createEntityWithContext } from './builder/entityBuilder.js'
 import { createLiteralFormatter } from './literalFormatting.js'
+import { createLiteralLanguageFilter } from './literalLanguages.js'
 
 function getSecondary (primary, dataset) {
   const secondary = rdf.termSet()
@@ -15,6 +16,7 @@ function getSecondary (primary, dataset) {
 function createModel ({ dataset, terms }, options = {}) {
   const visited = rdf.termSet()
   const entities = []
+  const filterLiteralLanguages = createLiteralLanguageFilter(options.literalLanguages)
   const formatLiteral = createLiteralFormatter(options.literalFormatting,
     options.locale || options.highlightLanguage || options.preferredLanguages?.[0] || 'en')
 
@@ -28,7 +30,7 @@ function createModel ({ dataset, terms }, options = {}) {
       const singlePointer = rdf.clownface({ dataset, term: subject })
 
       const { entity } = createEntityWithContext(singlePointer, options,
-        { visited, formatLiteral })
+        { visited, formatLiteral, filterLiteralLanguages })
 
       entities.push(entity)
     }
