@@ -4,6 +4,7 @@ import { render } from '@lit-labs/ssr/lib/render-with-global-dom-shim.js'
 import rdf from '../src/rdf-ext.js'
 import { ns } from '../src/namespaces.js'
 import { createEntity } from '../src/builder/entityBuilder.js'
+import { getLabel } from '../src/builder/labels.js'
 import { createLiteralLanguageFilter } from '../src/literalLanguages.js'
 import { getBuilderOptions } from '../src/options.js'
 import { EntityList } from '../src/components/EntityList.js'
@@ -80,6 +81,39 @@ describe('literal language selection', () => {
     assert.match(output, /Neutral\s*<span class="language">untagged<\/span>/)
     assert.notInclude(output, '>untagged</span><span class="datatype">xsd\n        :integer')
     assert.include(output, 'href="https://example.test/related"')
+  })
+
+  it('uses the same fallback policy for resource names and property values, independent of highlight and RDF order', () => {
+    for (const [preferredLanguages, languages, expected] of [
+      [['de', 'fr', 'en'], ['en', 'fr'], 'fr'],
+      [['de-CH', 'en'], ['en', 'de'], 'de'],
+      [['de', 'fr'], ['it', 'en'], 'en'],
+      [['de', 'fr'], ['', 'fr'], 'fr']
+    ]) {
+      for (const order of [languages, [...languages].reverse()]) {
+        const dataset = rdf.dataset(order.map(language => rdf.quad(root, ns.schema.name, rdf.literal(`Name ${language}`, language))))
+        const pointer = rdf.clownface({ dataset, term: root })
+        const policy = { filterLanguages: true, preferredLanguages, highlightLanguage: 'it', labelProperties: [ns.schema.name] }
+        const terms = createLiteralLanguageFilter(policy)([...dataset].map(quad => quad.object))
+        for (const external of [false, true]) {
+          const cf = external ? rdf.clownface({ dataset: rdf.dataset(), term: root }) : pointer
+          const label = getLabel(cf, { ...policy, externalLabels: external ? pointer : undefined })
+          assert.equal(label.language, expected)
+          assert.include(terms.map(term => term.language), label.language)
+        }
+      }
+    }
+  })
+
+  it('retains label-property priority and untagged names when language filtering is enabled', () => {
+    const dataset = rdf.dataset([
+      rdf.quad(root, ns.schema.name, rdf.literal('Neutral name')),
+      rdf.quad(root, ns.rdfs.label, rdf.literal('German label', 'de'))
+    ])
+    const pointer = rdf.clownface({ dataset, term: root })
+    const entity = createEntity(pointer, { filterLanguages: true, preferredLanguages: ['de'], labelProperties: [ns.schema.name, ns.rdfs.label] })
+    assert.equal(entity.label.value, 'Neutral name')
+    assert.isUndefined(entity.label.language)
   })
 
   it('passes the optional policy through the Web Component and rejects malformed policies', () => {
