@@ -4,7 +4,8 @@ Runs SHACL shapes against a set of positive and negative test cases (data graphs
 
 Positive test cases are a simple fail/pass.
 Negative test cases are expected to fail and the validation report is compared against the
-expectation using [approvals](https://npm.im/approvals).
+expectation as RDF graphs. Blank-node labels, prefixes, and triple order do not affect
+the comparison; changes to RDF values and relationships still fail.
 
 In case of failures, a [SHACL Playground](https://shacl-playground.zazuko.com) 
 link is provided for further investigation.
@@ -45,3 +46,22 @@ URIs are taken from the list provided by the [`@zazuko/prefixes`](https://github
 
 `--command` is a command to run for each test case. It will be passed the shapes path as argument and the test case on standard input. The default is `npx barnard59 shacl validate --shapes`, which translates to `npx barnard59 shacl validate --shapes ${shapes} < $testCase`. The script must return a non-zero exit code if the test case is invalid.
 
+
+## Comparing RDF snapshots directly
+
+The same comparator is available for other RDF test runners, independently of SHACL:
+
+```sh
+command-producing-turtle | rdf-compare path/to/report.approved.txt
+```
+
+It compares complete RDF graphs using the existing canonicalization implementation
+in RDF-Ext. A mismatch or comparison error returns a non-zero status and saves
+`report.received.txt`; successful comparisons leave the approved file unchanged.
+An explicit `--approve` creates or replaces the approved file with a valid, non-empty
+RDF report. Empty or malformed output fails, including in approval mode.
+Canonicalization safety limits are retained; graphs exceeding them fail with the
+underlying error rather than being accepted.
+
+Run the comparator regression tests with `npm test` in this package, or
+`npm test --workspace @lindas/shacl-test` from the monorepo root.
